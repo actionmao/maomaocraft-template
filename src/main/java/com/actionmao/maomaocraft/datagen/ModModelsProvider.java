@@ -1,5 +1,6 @@
 package com.actionmao.maomaocraft.datagen;
 
+import com.actionmao.maomaocraft.block.ModBlockFamilies;
 import com.actionmao.maomaocraft.block.ModBlocks;
 import com.actionmao.maomaocraft.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -7,6 +8,8 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.client.BlockStateModelGenerator;
 import net.minecraft.data.client.ItemModelGenerator;
 import net.minecraft.data.client.Models;
+import net.minecraft.data.family.BlockFamily;
+import net.minecraft.item.ArmorItem;
 
 public class ModModelsProvider extends FabricModelProvider {
     //构造方法
@@ -24,6 +27,11 @@ public class ModModelsProvider extends FabricModelProvider {
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CAT_CORE_BLOCK);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RAW_CAT_CORE_BLOCK);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CAT_CORE_ORE);
+        ModBlockFamilies.getFamilies()
+                .filter(BlockFamily::shouldGenerateModels)
+                .forEach(blockFamily -> blockStateModelGenerator.registerCubeAllModelTexturePool(blockFamily.getBaseBlock())
+                        .family(blockFamily));
+
 
     }
     //针对于item
@@ -42,5 +50,13 @@ public class ModModelsProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.CATNIP_COOKIE_FOOD_WITH_TNT, Models.GENERATED);
         itemModelGenerator.register(ModItems.MINER, Models.GENERATED);
         itemModelGenerator.register(ModItems.INTERLOCK_MINER, Models.GENERATED);
+
+        itemModelGenerator.register(ModItems.BLUE_ICE_SWORD, Models.HANDHELD);
+        itemModelGenerator.register(ModItems.BLUE_ICE_SHOVEL, Models.HANDHELD);
+        itemModelGenerator.register(ModItems.BLUE_ICE_PICKAXE, Models.HANDHELD);
+        itemModelGenerator.register(ModItems.BLUE_ICE_AXE, Models.HANDHELD);
+        itemModelGenerator.register(ModItems.BLUE_ICE_HOE, Models.HANDHELD);
+
+        itemModelGenerator.registerArmor((ArmorItem) ModItems.BLUE_ICE_BOOTS);
     }
 }

@@ -32,16 +32,34 @@ public class ModItemGroups {
                         .displayName(Text.translatable("itemGroup.cat_group"))
                         .icon(() -> new ItemStack(ModItems.CAT_CORE))
                         .entries((displayContext, entries) -> {
-                            //mao_group中会展示的物品
+                            //cat_group中会展示的物品
                             entries.add(ModItems.CAT_CORE);
                             entries.add(ModItems.RAW_CAT_CORE);
                             entries.add(ModItems.CATNIP);
                             entries.add(ModItems.CATNIP_COOKIE_FOOD);
                             entries.add(ModItems.MINER);
                             entries.add(ModItems.INTERLOCK_MINER);
+
+                            entries.add(ModItems.BLUE_ICE_SWORD);
+                            entries.add(ModItems.BLUE_ICE_SHOVEL);
+                            entries.add(ModItems.BLUE_ICE_PICKAXE);
+                            entries.add(ModItems.BLUE_ICE_AXE);
+                            entries.add(ModItems.BLUE_ICE_HOE);
+                            entries.add(ModItems.BLUE_ICE_BOOTS);
+
                             entries.add(ModBlocks.CAT_CORE_BLOCK);
                             entries.add(ModBlocks.RAW_CAT_CORE_BLOCK);
                             entries.add(ModBlocks.CAT_CORE_ORE);
+
+                            entries.add(ModBlocks.BLUE_ICE_STAIRS);
+                            entries.add(ModBlocks.BLUE_ICE_SLAB);
+                            entries.add(ModBlocks.BLUE_ICE_BUTTON);
+                            entries.add(ModBlocks.BLUE_ICE_PRESSURE_PLATE);
+                            entries.add(ModBlocks.BLUE_ICE_FENCE);
+                            entries.add(ModBlocks.BLUE_ICE_FENCE_GATE);
+                            entries.add(ModBlocks.BLUE_ICE_WALL);
+                            entries.add(ModBlocks.BLUE_ICE_DOOR);
+                            entries.add(ModBlocks.BLUE_ICE_TRAPDOOR);
 
                         })
                         .build()
@@ -67,6 +85,8 @@ public class ModItemGroups {
                         })
                         .build()
         );
+
+
 
     }
 

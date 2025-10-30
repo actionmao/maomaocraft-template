@@ -33,9 +33,27 @@ public class ModENUSLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.MINER, "Miner");
         translationBuilder.add(ModItems.INTERLOCK_MINER, "Interlock Miner");
 
+        translationBuilder.add(ModItems.BLUE_ICE_SWORD, "Blue Ice Sword");
+        translationBuilder.add(ModItems.BLUE_ICE_SHOVEL, "Blue Ice Shovel");
+        translationBuilder.add(ModItems.BLUE_ICE_PICKAXE, "Blue Ice Pickaxe");
+        translationBuilder.add(ModItems.BLUE_ICE_AXE, "Blue Ice Axe");
+        translationBuilder.add(ModItems.BLUE_ICE_HOE, "Blue Ice Hoe");
+        translationBuilder.add(ModItems.BLUE_ICE_BOOTS, "Blue Ice Boots");
+
         translationBuilder.add(ModBlocks.CAT_CORE_BLOCK, "Cat Core Block");
         translationBuilder.add(ModBlocks.RAW_CAT_CORE_BLOCK, "Raw Cat Core Block");
         translationBuilder.add(ModBlocks.CAT_CORE_ORE, "Cat Core Ore");
+
+        translationBuilder.add(ModBlocks.BLUE_ICE_STAIRS, "Blue Ice Stairs");
+        translationBuilder.add(ModBlocks.BLUE_ICE_SLAB, "Blue Ice Slab");
+        translationBuilder.add(ModBlocks.BLUE_ICE_BUTTON, "Blue Ice Button");
+        translationBuilder.add(ModBlocks.BLUE_ICE_PRESSURE_PLATE, "Blue Ice Pressure Plate");
+        translationBuilder.add(ModBlocks.BLUE_ICE_FENCE, "Blue Ice Fence");
+        translationBuilder.add(ModBlocks.BLUE_ICE_FENCE_GATE, "Blue Ice Fence Gate");
+        translationBuilder.add(ModBlocks.BLUE_ICE_WALL, "Blue Ice Wall");
+        translationBuilder.add(ModBlocks.BLUE_ICE_DOOR, "Blue Ice Door");
+        translationBuilder.add(ModBlocks.BLUE_ICE_TRAPDOOR, "Blue Ice Trapdoor");
+
         translationBuilder.add(ModItemGroups.CAT_GROUP, "Cat Group");
         translationBuilder.add(ModItemGroups.CAT_GROUP_FOR_FOOD, "Cat Group For Food");
 

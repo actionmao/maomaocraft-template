@@ -3,10 +3,10 @@ package com.actionmao.maomaocraft.item;
 import com.actionmao.maomaocraft.MaoMaoCraft;
 import com.actionmao.maomaocraft.item.custom.CatnipCookieFoodWithTnt;
 import com.actionmao.maomaocraft.item.custom.Miner;
+import com.actionmao.maomaocraft.item.custom.ModArmorItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
+import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
@@ -27,10 +27,23 @@ public class ModItems {
     public static final Item MINER = registerItems("miner", new Miner(new Item.Settings().maxDamage(127), false, 1, 64));
     public static final Item INTERLOCK_MINER = registerItems("interlock_miner", new Miner(new Item.Settings().maxDamage(2047), true, 1, 128));
 
+    public static final Item BLUE_ICE_SWORD = registerItems("blue_ice_sword", new SwordItem(ModToolMaterials.BLUE_ICE,
+            new Item.Settings().attributeModifiers(SwordItem.createAttributeModifiers(ModToolMaterials.BLUE_ICE, 3, -2.0f))));
 
+    public static final Item BLUE_ICE_SHOVEL = registerItems("blue_ice_shovel", new ShovelItem(ModToolMaterials.BLUE_ICE,
+            new Item.Settings().attributeModifiers(ShovelItem.createAttributeModifiers(ModToolMaterials.BLUE_ICE, 1.5f, -3.0f))));
 
+    public static final Item BLUE_ICE_PICKAXE = registerItems("blue_ice_pickaxe", new PickaxeItem(ModToolMaterials.BLUE_ICE,
+            new Item.Settings().attributeModifiers(PickaxeItem.createAttributeModifiers(ModToolMaterials.BLUE_ICE, 1.5f, -2.8f))));
 
+    public static final Item BLUE_ICE_AXE = registerItems("blue_ice_axe", new AxeItem(ModToolMaterials.BLUE_ICE,
+            new Item.Settings().attributeModifiers(AxeItem.createAttributeModifiers(ModToolMaterials.BLUE_ICE, 6.0f, -3.2f))));
 
+    public static final Item BLUE_ICE_HOE = registerItems("blue_ice_hoe", new HoeItem(ModToolMaterials.BLUE_ICE,
+            new Item.Settings().attributeModifiers(HoeItem.createAttributeModifiers(ModToolMaterials.BLUE_ICE, -4.0f, 0.0f))));
+
+    public static final Item BLUE_ICE_BOOTS = registerItems("blue_ice_boots", new ModArmorItem(ModArmorMaterials.BLUE_ICE, ArmorItem.Type.BOOTS,
+            new Item.Settings().maxDamage(ArmorItem.Type.BOOTS.getMaxDamage(1))));
     //普通物品注册
     //要想注册一个新的物品,请使用该方法
     public static Item registerItems(String id, Item item) {
@@ -45,7 +58,7 @@ public class ModItems {
     //静态初始化方法
     //模组调用时被调用
     //特性:加载该方法,使本类的所有static关键字加载进Minecraft中
-    public static void registerModItems(){
+    public static void registerModItems() {
         //Fabric实现添加物品至原版物品栏中(分类:原材料)
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(ModItems::addItemToIG);
 

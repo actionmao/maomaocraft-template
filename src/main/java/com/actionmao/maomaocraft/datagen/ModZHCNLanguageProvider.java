@@ -30,9 +30,27 @@ public class ModZHCNLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(ModItems.MINER, "采矿器");
         translationBuilder.add(ModItems.INTERLOCK_MINER, "连锁采矿器");
 
+        translationBuilder.add(ModItems.BLUE_ICE_SWORD, "蓝冰剑");
+        translationBuilder.add(ModItems.BLUE_ICE_SHOVEL, "蓝冰铲");
+        translationBuilder.add(ModItems.BLUE_ICE_PICKAXE, "蓝冰镐");
+        translationBuilder.add(ModItems.BLUE_ICE_AXE, "蓝冰斧");
+        translationBuilder.add(ModItems.BLUE_ICE_HOE, "蓝冰锄");
+        translationBuilder.add(ModItems.BLUE_ICE_BOOTS, "蓝冰靴");
+
         translationBuilder.add(ModBlocks.CAT_CORE_BLOCK, "猫猫核心块");
         translationBuilder.add(ModBlocks.RAW_CAT_CORE_BLOCK, "猫猫核心粗矿块");
         translationBuilder.add(ModBlocks.CAT_CORE_ORE, "猫猫核心矿石");
+
+        translationBuilder.add(ModBlocks.BLUE_ICE_STAIRS, "蓝冰台阶");
+        translationBuilder.add(ModBlocks.BLUE_ICE_SLAB, "蓝冰半砖");
+        translationBuilder.add(ModBlocks.BLUE_ICE_BUTTON, "蓝冰按钮");
+        translationBuilder.add(ModBlocks.BLUE_ICE_PRESSURE_PLATE, "蓝冰压力板");
+        translationBuilder.add(ModBlocks.BLUE_ICE_FENCE, "蓝冰栅栏");
+        translationBuilder.add(ModBlocks.BLUE_ICE_FENCE_GATE, "蓝冰栅栏门");
+        translationBuilder.add(ModBlocks.BLUE_ICE_WALL, "蓝冰墙");
+        translationBuilder.add(ModBlocks.BLUE_ICE_DOOR, "蓝冰门");
+        translationBuilder.add(ModBlocks.BLUE_ICE_TRAPDOOR, "蓝冰活板门");
+
         translationBuilder.add(ModItemGroups.CAT_GROUP, "猫猫物品组");
         translationBuilder.add(ModItemGroups.CAT_GROUP_FOR_FOOD, "猫猫食品组");
 
