@@ -7,6 +7,8 @@ import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
 
 public class ModItemTags {
+    public static final TagKey<Item> BLUE_ICE_UPGRADE_BASE  = of("blue_ice_upgrade_base");
+
     public ModItemTags() {}
 
     private static TagKey<Item> of(String id) {

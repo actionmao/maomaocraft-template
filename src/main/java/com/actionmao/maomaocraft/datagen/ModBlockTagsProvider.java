@@ -22,6 +22,7 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
+        //原版Tag添加
         getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
                 .add(ModBlocks.CAT_CORE_BLOCK)
                 .add(ModBlocks.CAT_CORE_ORE)
@@ -30,7 +31,16 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.RAW_CAT_CORE_BLOCK);
         getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.CAT_CORE_ORE);
+        getOrCreateTagBuilder(BlockTags.FENCES)
+                .add(ModBlocks.BLUE_ICE_FENCE);
+        getOrCreateTagBuilder(BlockTags.FENCE_GATES)
+                .add(ModBlocks.BLUE_ICE_FENCE_GATE);
+        getOrCreateTagBuilder(BlockTags.WALLS)
+                .add(ModBlocks.BLUE_ICE_WALL);
+        getOrCreateTagBuilder(BlockTags.BUTTONS)
+                .add(ModBlocks.BLUE_ICE_BUTTON);
 
+        //ModTag添加
         getOrCreateTagBuilder(ModBlockTags.ORE_LIST)
                 .add(ModBlocks.CAT_CORE_ORE)
                 .add(Blocks.ANCIENT_DEBRIS)
@@ -46,16 +56,17 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
                 .forceAddTag(BlockTags.IRON_ORES)
                 .forceAddTag(BlockTags.LAPIS_ORES)
                 .forceAddTag(BlockTags.REDSTONE_ORES);
-        getOrCreateTagBuilder(BlockTags.FENCES)
-                .add(ModBlocks.BLUE_ICE_FENCE);
-        getOrCreateTagBuilder(BlockTags.FENCE_GATES)
-                .add(ModBlocks.BLUE_ICE_FENCE_GATE);
-        getOrCreateTagBuilder(BlockTags.WALLS)
-                .add(ModBlocks.BLUE_ICE_WALL);
-        getOrCreateTagBuilder(BlockTags.BUTTONS)
-                .add(ModBlocks.BLUE_ICE_BUTTON);
-
-
+        getOrCreateTagBuilder(ModBlockTags.ICE_LIST)
+                .forceAddTag(BlockTags.ICE)
+                .add(ModBlocks.BLUE_ICE_STAIRS)
+                .add(ModBlocks.BLUE_ICE_SLAB)
+                .add(ModBlocks.BLUE_ICE_BUTTON)
+                .add(ModBlocks.BLUE_ICE_PRESSURE_PLATE)
+                .add(ModBlocks.BLUE_ICE_FENCE)
+                .add(ModBlocks.BLUE_ICE_FENCE_GATE)
+                .add(ModBlocks.BLUE_ICE_WALL)
+                .add(ModBlocks.BLUE_ICE_DOOR)
+                .add(ModBlocks.BLUE_ICE_TRAPDOOR);
 
 
     }

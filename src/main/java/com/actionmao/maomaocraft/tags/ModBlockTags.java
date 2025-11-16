@@ -9,6 +9,7 @@ import net.minecraft.util.Identifier;
 public class ModBlockTags {
 
     public static final TagKey<Block> ORE_LIST = of("ore_list");
+    public static final TagKey<Block> ICE_LIST = of("ice_list");
 
     private ModBlockTags() {}
 

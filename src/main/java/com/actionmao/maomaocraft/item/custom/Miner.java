@@ -46,33 +46,6 @@ public class Miner extends Item {
         this.initialShortCount = shortCount;
     }
 
-    public boolean isContinue() {
-        return isContinue;
-    }
-
-    public void setContinue(boolean aContinue) {
-        isContinue = aContinue;
-    }
-
-    public int getInitialCount() {
-        return initialCount;
-    }
-
-    public void setInitialCount(int initialCount) {
-        this.initialCount = initialCount;
-    }
-
-    public int getInitialShortCount() {
-        return initialShortCount;
-    }
-
-    public void setInitialShortCount(int initialShortCount) {
-        this.initialShortCount = initialShortCount;
-    }
-
-
-    //成员方法
-
     //检测矿石
     public ArrayList<BlockPos> prospect(ItemUsageContext context, PlayerEntity player, World world, int round, BlockPos pos) {
         ArrayList<BlockPos> newList = new ArrayList<>();
@@ -184,9 +157,6 @@ public class Miner extends Item {
         if (world.isClient) {
             // 客户端处理粒子效果和音效
             spawnParticleEffect(pos, world, state);
-            /*world.playSound(pos.getX(), pos.getY(), pos.getZ(),
-                    SoundEvents.ENTITY_FIREWORK_ROCKET_BLAST, SoundCategory.BLOCKS,
-                    1.0f, 1.0f, false);*/
         } else {
             // 服务器端处理方块破坏和掉落物生成
             boolean broken = world.breakBlock(pos, false, player);
@@ -215,15 +185,6 @@ public class Miner extends Item {
                             1.0f,
                             1.0f
                     );
-                    // 让掉落物飞向玩家
-                    /*if (!itemEntities.isEmpty()) {
-                        Vec3d playerPos = new Vec3d(player.getX(), player.getY() + player.getStandingEyeHeight(), player.getZ());
-                        itemEntities.forEach(item -> {
-                            Vec3d direction = playerPos.subtract(item.getPos()).normalize().multiply(0.2);
-                            item.setVelocity(direction);
-                        });
-
-                    }*/
 
 
                 }

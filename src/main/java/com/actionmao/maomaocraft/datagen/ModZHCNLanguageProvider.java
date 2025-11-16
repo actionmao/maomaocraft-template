@@ -56,5 +56,12 @@ public class ModZHCNLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add("item.maomaocraft.miner.shift_tooltip", "\u00A7a隔空采集矿物\u00A7r");
         translationBuilder.add("item.maomaocraft.miner.tooltip", "按下\u00A7a[SHIFT]\u00A7r查看更多信息");
+        translationBuilder.add(ModItems.BLUE_ICE_UPGRADE_SMITHING_TEMPLATE, "蓝冰锻造模板");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.applies_to", "装备");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.ingredients", "蓝冰");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.base_slot_description", "放入盔甲");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.additions_slot_description", "放入蓝冰");
+        translationBuilder.add("upgrade.maomaocraft.blue_ice_upgrade", "蓝冰嵌入");
+        translationBuilder.add("item.maomaocraft.blue_ice_embedded", "%s（蓝冰）");
     }
 }

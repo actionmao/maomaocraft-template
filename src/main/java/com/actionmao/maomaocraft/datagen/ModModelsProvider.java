@@ -50,6 +50,7 @@ public class ModModelsProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.CATNIP_COOKIE_FOOD_WITH_TNT, Models.GENERATED);
         itemModelGenerator.register(ModItems.MINER, Models.GENERATED);
         itemModelGenerator.register(ModItems.INTERLOCK_MINER, Models.GENERATED);
+        itemModelGenerator.register(ModItems.BLUE_ICE_UPGRADE_SMITHING_TEMPLATE, Models.GENERATED);
 
         itemModelGenerator.register(ModItems.BLUE_ICE_SWORD, Models.HANDHELD);
         itemModelGenerator.register(ModItems.BLUE_ICE_SHOVEL, Models.HANDHELD);

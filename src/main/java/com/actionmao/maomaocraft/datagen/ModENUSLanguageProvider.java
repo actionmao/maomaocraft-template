@@ -59,5 +59,12 @@ public class ModENUSLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add("item.maomaocraft.miner.shift_tooltip", "\u00A7aA tool used to mine ores without touching the ore.\u00A7r");
         translationBuilder.add("item.maomaocraft.miner.tooltip", "Hold \u00A7a[SHIFT]\u00A7r for more information.");
+        translationBuilder.add(ModItems.BLUE_ICE_UPGRADE_SMITHING_TEMPLATE, "Blue Ice Upgrade Smithing Template");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.applies_to", "Equipment");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.ingredients", "Blue Ice");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.base_slot_description", "Put armor");
+        translationBuilder.add("item.maomaocraft.blue_ice_upgrade_smithing_template.additions_slot_description", "Put Blue Ice");
+        translationBuilder.add("upgrade.maomaocraft.blue_ice_upgrade", "Blue Ice Embedding");
+        translationBuilder.add("item.maomaocraft.blue_ice_embedded", "%s (Blue Ice)");
     }
 }

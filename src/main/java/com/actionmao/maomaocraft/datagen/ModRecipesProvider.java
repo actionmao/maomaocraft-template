@@ -2,20 +2,23 @@ package com.actionmao.maomaocraft.datagen;
 
 import com.actionmao.maomaocraft.MaoMaoCraft;
 import com.actionmao.maomaocraft.block.ModBlocks;
+import com.actionmao.maomaocraft.component.ModDataComponents;
 import com.actionmao.maomaocraft.item.ModItems;
+import com.actionmao.maomaocraft.recipe.BlueIceUpgradeRecipe;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.data.server.recipe.RecipeExporter;
-import net.minecraft.data.server.recipe.RecipeProvider;
-import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
-import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
+import net.minecraft.data.server.recipe.*;
 import net.minecraft.item.ItemConvertible;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.CampfireCookingRecipe;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 import java.util.List;
@@ -26,6 +29,7 @@ public class ModRecipesProvider extends FabricRecipeProvider {
     //放入炉内的物品就是list集合中的每一个参数, 预期的生成物叫做cat_core
     //list集合中的元素就在list.of()的括号中
     public static final List<ItemConvertible> CAT_CORE = List.of(ModItems.RAW_CAT_CORE, ModBlocks.CAT_CORE_ORE);
+
 
     //构造方法
     public ModRecipesProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
@@ -73,6 +77,14 @@ public class ModRecipesProvider extends FabricRecipeProvider {
                 .input('#', Ingredient.ofItems(Items.END_CRYSTAL))
                 .criterion("has_item", RecipeProvider.conditionsFromItem(Items.NETHERITE_INGOT))
                 .offerTo(recipeExporter, Identifier.of(MaoMaoCraft.MOD_ID, "interlock_miner"));
+
+        //Blue Ice Boots
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.BLUE_ICE_BOOTS, 1)
+                .pattern("# #")
+                .pattern("# #")
+                .input('#', Ingredient.ofItems(Items.BLUE_ICE))
+                .criterion("has_item", RecipeProvider.conditionsFromItem(Items.BLUE_ICE))
+                .offerTo(recipeExporter, Identifier.of(MaoMaoCraft.MOD_ID, "blue_ice_boots"));
 
         //Clay
         //合成方式:3个mud排成一排
@@ -181,6 +193,64 @@ public class ModRecipesProvider extends FabricRecipeProvider {
                 .criterion("has_item", RecipeProvider.conditionsFromItem(ModItems.CAT_CORE))
                 .offerTo(recipeExporter, Identifier.of(MaoMaoCraft.MOD_ID, "catnip_cookie_food_with_tnt"));
 
+        generateSmithingRecipes(recipeExporter);
 
+
+    }
+
+    /**
+     * 1.21 新增：生成锻造配方数据
+     * 为所有支持的装备生成蓝冰升级配方
+     */
+    private void generateSmithingRecipes(RecipeExporter recipeExporter) {
+        // 为每种装备类型生成单独的锻造配方
+        generateSmithingRecipeForItem(recipeExporter, Items.LEATHER_BOOTS);
+        generateSmithingRecipeForItem(recipeExporter, Items.LEATHER_LEGGINGS);
+        generateSmithingRecipeForItem(recipeExporter, Items.LEATHER_CHESTPLATE);
+        generateSmithingRecipeForItem(recipeExporter, Items.LEATHER_HELMET);
+
+        generateSmithingRecipeForItem(recipeExporter, Items.CHAINMAIL_BOOTS);
+        generateSmithingRecipeForItem(recipeExporter, Items.CHAINMAIL_LEGGINGS);
+        generateSmithingRecipeForItem(recipeExporter, Items.CHAINMAIL_CHESTPLATE);
+        generateSmithingRecipeForItem(recipeExporter, Items.CHAINMAIL_HELMET);
+
+        generateSmithingRecipeForItem(recipeExporter, Items.IRON_BOOTS);
+        generateSmithingRecipeForItem(recipeExporter, Items.IRON_LEGGINGS);
+        generateSmithingRecipeForItem(recipeExporter, Items.IRON_CHESTPLATE);
+        generateSmithingRecipeForItem(recipeExporter, Items.IRON_HELMET);
+
+        generateSmithingRecipeForItem(recipeExporter, Items.GOLDEN_BOOTS);
+        generateSmithingRecipeForItem(recipeExporter, Items.GOLDEN_LEGGINGS);
+        generateSmithingRecipeForItem(recipeExporter, Items.GOLDEN_CHESTPLATE);
+        generateSmithingRecipeForItem(recipeExporter, Items.GOLDEN_HELMET);
+
+        generateSmithingRecipeForItem(recipeExporter, Items.DIAMOND_BOOTS);
+        generateSmithingRecipeForItem(recipeExporter, Items.DIAMOND_LEGGINGS);
+        generateSmithingRecipeForItem(recipeExporter, Items.DIAMOND_CHESTPLATE);
+        generateSmithingRecipeForItem(recipeExporter, Items.DIAMOND_HELMET);
+
+        generateSmithingRecipeForItem(recipeExporter, Items.NETHERITE_BOOTS);
+        generateSmithingRecipeForItem(recipeExporter, Items.NETHERITE_LEGGINGS);
+        generateSmithingRecipeForItem(recipeExporter, Items.NETHERITE_CHESTPLATE);
+        generateSmithingRecipeForItem(recipeExporter, Items.NETHERITE_HELMET);
+    }
+
+    /**
+     * 为单个装备生成蓝冰升级锻造配方
+     */
+    private void generateSmithingRecipeForItem(RecipeExporter recipeExporter, ItemConvertible baseItem) {
+        String itemName = baseItem.asItem().toString().replace("minecraft:", "");
+
+        SmithingTransformRecipeJsonBuilder.create(
+                        Ingredient.ofItems(ModItems.BLUE_ICE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.ofItems(baseItem),
+                        Ingredient.ofItems(Items.BLUE_ICE),
+                        RecipeCategory.COMBAT,
+                        baseItem.asItem() // 使用基础物品作为结果，实际结果在代码中处理
+                )
+                .criterion("has_blue_ice", conditionsFromItem(Items.BLUE_ICE))
+                .criterion("has_template", conditionsFromItem(ModItems.BLUE_ICE_UPGRADE_SMITHING_TEMPLATE))
+                .criterion("has_base_item", conditionsFromItem(baseItem))
+                .offerTo(recipeExporter, Identifier.of(MaoMaoCraft.MOD_ID, "blue_ice_upgrade_" + itemName));
     }
 }

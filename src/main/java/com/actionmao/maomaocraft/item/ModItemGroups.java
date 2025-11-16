@@ -46,6 +46,7 @@ public class ModItemGroups {
                             entries.add(ModItems.BLUE_ICE_AXE);
                             entries.add(ModItems.BLUE_ICE_HOE);
                             entries.add(ModItems.BLUE_ICE_BOOTS);
+                            entries.add(ModItems.BLUE_ICE_UPGRADE_SMITHING_TEMPLATE);
 
                             entries.add(ModBlocks.CAT_CORE_BLOCK);
                             entries.add(ModBlocks.RAW_CAT_CORE_BLOCK);
